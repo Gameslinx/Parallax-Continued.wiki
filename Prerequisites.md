@@ -56,7 +56,7 @@ The following module manager patch uses Kopernicus to add a PQSMod to a celestia
 ```
 @Kopernicus:FOR[ParallaxStock]
 {
-    @Body[Kerbin]
+    @Body[MyPlanet]
     {
         %PQS
         {
