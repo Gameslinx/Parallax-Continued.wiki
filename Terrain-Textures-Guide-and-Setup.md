@@ -19,7 +19,8 @@ Being in the wonderful world of real time rendering, Parallax doesn't use every 
 
 You next need to assemble your textures into a format that parallax understands. The channel setup (that is, what the Red, Green, Blue and Alpha channels are used for) is detailed below.
 
-| Texture Name  | R Channel | G Channel | B Channel | A Channel | Remarks |
-| ------------- | ----------| --------- | --------- | --------- | ------- |
-| _MainTex  | Albedo Red  | Albedo Green | Albedo Blue | Glossiness | / |
-| Content Cell  | Content Cell  |  |
+| Texture Name  | R Channel | G Channel | B Channel | A Channel | Texture Format | Mipmaps? | Remarks |
+| ------------- | ------------| --------- | --------- | --------- | ------- | ----- | -------- |
+| _MainTex      | Albedo Red  | Albedo Green | Albedo Blue | Glossiness | DXT5 | Yes |  |
+| _BumpMap      | Normal X (Red)  | Normal Y (Green) | Normal Z (Blue) | Emission | DXT5NM or DXT5 | Yes | If using emission, you MUST save as DXT5 |
+
