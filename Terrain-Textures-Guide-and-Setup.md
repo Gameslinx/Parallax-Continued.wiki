@@ -15,6 +15,27 @@ Being in the wonderful world of real time rendering, Parallax doesn't use every 
 * Normal
 * Emission (coloured texture not supported, emission is intensity only)
 
+![](https://i.imgur.com/bx4fnrB.png)
+
+## Planet Textures
+
+> This is **fundamental knowledge** you need to know before continuing - please read carefully so that you best understand!
+
+Parallax textures are mostly **altitude-based**, and the altitudes and situations they appear in can be customised in the config. There are four key textures and they are named according to their use case.
+
+1. Low Textures - The textures used at the lowest altitude
+2. Mid Textures - The texture used above the lowest altitude, but below the highest altitudes
+3. High Textures - The texture used at the highest altitude
+4. Steep Texture - AKA Slope Texture - The texture used on terrain gradients - used for cliffs
+
+**This picture contains all four textures, and should visually convey the purpose of each one**:
+
+![](https://i.imgur.com/Lby41Ev.png)
+
+### Remarks
+
+Some textures, such as the displacement and influence textures, don't use a separate texture for Low/Mid/High/Steep. Instead, since those textures don't contain colour information, each **channel** in the texture (that's R, G, B and A) is used for Low, Mid, High and Steep respectively. Try not to think of the channels as *colour channels* in these instances - they are merely a means of storing information.
+
 ## Texture Setup
 
 You next need to assemble your textures into a format that parallax understands. The channel setup (that is, what the Red, Green, Blue and Alpha channels are used for) is detailed below.
