@@ -4,19 +4,6 @@
 
 This is the fabled texture guide which has been highly requested for years. This page will walk you through the texture formats, what they do, and their best practices.
 
-## Workflow
-
-Parallax uses PBR (Physically Based Rendering) textures for its high quality terrain. PBR has two workflows, "Metallic Roughness" and "Specular Glossiness". **Parallax uses the Specular Glossiness workflow**. If you are authoring textures using industry software such as Quixel or Substance, make sure you set your workflow accordingly. This means you can use **most** maps without converting them.
-
-Being in the wonderful world of real time rendering, Parallax doesn't use every PBR texture. These are the relevant PBR textures used by the shader:
-* Albedo
-* Glossiness
-* Displacement
-* Normal
-* Emission (coloured texture not supported, emission is intensity only)
-
-![](https://i.imgur.com/bx4fnrB.png)
-
 ## Planet Textures
 
 > This is **fundamental knowledge** you need to know before continuing - please read carefully so that you best understand!
@@ -32,9 +19,40 @@ Parallax textures are mostly **altitude-based**, and the altitudes and situation
 
 ![](https://i.imgur.com/Lby41Ev.png)
 
-### Remarks
-
 Some textures, such as the displacement and influence textures, don't use a separate texture for Low/Mid/High/Steep. Instead, since those textures don't contain colour information, each **channel** in the texture (that's R, G, B and A) is used for Low, Mid, High and Steep respectively. Try not to think of the channels as *colour channels* in these instances - they are merely a means of storing information.
+
+### The Displacement Map
+
+As I mentioned in the Planet Textures section above, the displacement map stores height for each texture in each channel. The red channel corresponds to the Low texture, green Mid, blue High and alpha Steep.
+
+This is an example of a displacement map:
+
+![](https://i.imgur.com/oCssBKK.png)
+
+And this is that same texture laid out so you can see each channel in order
+
+![](https://i.imgur.com/j5GwXwm.png)
+
+This texture stores height information for the other textures. The displacement map is responsible for the extra detail and terrain bumpiness you see when looking at the ground up close
+
+
+
+
+## Workflow
+
+Parallax uses PBR (Physically Based Rendering) textures for its high quality terrain. PBR has two workflows, "Metallic Roughness" and "Specular Glossiness". **Parallax uses the Specular Glossiness workflow**. If you are authoring textures using industry software such as Quixel or Substance, make sure you set your workflow accordingly. This means you can use **most** maps without converting them.
+
+Being in the wonderful world of real time rendering, Parallax doesn't use every PBR texture. These are the relevant PBR textures used by the shader:
+* Albedo
+* Glossiness
+* Displacement
+* Normal
+* Emission (coloured texture not supported, emission is intensity only)
+
+![](https://i.imgur.com/bx4fnrB.png)
+
+
+
 
 ## Texture Setup
 
