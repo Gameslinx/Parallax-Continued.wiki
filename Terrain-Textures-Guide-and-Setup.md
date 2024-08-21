@@ -35,8 +35,26 @@ And this is that same texture laid out so you can see each channel in order
 
 This texture stores height information for the other textures. The displacement map is responsible for the extra detail and terrain bumpiness you see when looking at the ground up close
 
+## The Influence Map
+Understanding the displacement map texture format lays the foundation for knowing how the influence map works. Its RGBA channels are set up in the exact same way - with Low/Mid/High/Steep in RGBA.
 
+### What is the purpose of the influence map?
 
+Planet textures in Stock KSP are greyscale images that are overlaid on top of the planet and allow the planet's colour to influence how they look. In Parallax, this is only desired some of the time - it might be preferred for some parts of the surface texture to retain their colour, without being altered by the planet's colour.
+
+A good example that highlights the valuability of the influence map is a situation where you might have dry brown soil with scattered grass, or mossy cliffs, and your planet surface is mostly brown. You don't want the green hues of the grass or the moss to turn brown as well. You want to preserve those colours while allowing the rest of the texture to take on the planet's colour.
+
+This is a visual example of how the influence map affects the final texture:
+
+![](https://i.imgur.com/u8t6OT2.png)
+
+And this is what the influence map looks like to achieve this:
+
+![](https://i.imgur.com/DppIJwe.png)
+
+For the keen eyed, you can see that **the brighter the influence map, the more of the texture's colour is shown**. Likewise, **darker areas on the influence map will show more of the planet's colour**
+
+Remember that each channel in the influence map stores the map for that specific height - your final influence map will look like the displacement map.
 
 ## Workflow
 
