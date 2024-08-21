@@ -32,4 +32,7 @@ Open each displacement map for each texture this planet is going to use - this i
 Then you're done with the displacement map!
 
 ## 4. Influence Map
-I will go into a small amount of detail on how to create this one. 
+I will go into a small amount of detail on how to create this one.
+
+Most image editing software have a black-and-white filter that allows you to control how each colour is affected. This is incredibly useful for influence maps because there are some colours in the texture that you'll want to preserve, and others that you can just let the planet colour control.
+
