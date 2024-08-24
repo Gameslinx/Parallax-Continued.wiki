@@ -3,7 +3,7 @@ Parallax doesn't use one file with root configs that itself adds the stock plane
 
 ## Things to Avoid
 
-### 1. Adding to ParallaxScatters node directly
+### Adding to ParallaxScatters node directly
 This is example number 1 because it's a common pitfall you should absolutely NOT fall into. This is an incorrect example of an attempt to patch in a new planet.
 ```
 @ParallaxScatters:FOR[MyCustomPatch]
@@ -27,7 +27,7 @@ If you need to add a body, do not use `@ParallaxScatters`, just use `ParallaxSca
 
 ## Useful MM Patches
 
-### 1. Remove some scatters from Eve
+### Remove some scatters from Eve
 
 Here is a non-exhaustive list of useful patches that I'll add over time as the need arises.
 You might recognise this from the Lifeless Eve patch which removes all flora and bubble scatters from Eve.
