@@ -12,7 +12,6 @@ The config upgrader will attempt to upgrade configs from the Parallax 2.0 to Par
 3. Download Parallax Continued, but only install its Parallax folder
 4. Launch the game to the main menu
 5. The config loader should have attempted to upgrade your configs, and will save them to GameData/Parallax/Exports/LegacyUpgrades
-6. **If your configs weren't upgraded correctly, remove any ModuleManager syntax from your root node (@Parallax won't be picked up by the upgrader)**
 
 ## Activating Upgraded Configs
 
