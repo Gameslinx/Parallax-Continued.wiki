@@ -46,6 +46,6 @@ Now browse to Assets/Shaders/Scatters. Select TerrainScatters. Build this as Par
 Now browse to Assets/Shaders/Debug. Select everything except the Old Parallax folder. Build these as ParallaxDebug in GameData/Parallax/Shaders.
 You might get an error with some shaders with this, it's safe to ignore - some of these debug shaders are old and need cleaning up.
 
-### End
+## End
 
 You're done! Launch the game, set your terrain detail to High, restart, and everything should work.
