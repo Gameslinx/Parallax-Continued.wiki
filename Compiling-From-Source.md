@@ -1,5 +1,5 @@
 # Compiling Parallax Continued from Source
-If you wish to download Parallax Continued, you can find it on my Patreon here: https://www.patreon.com/linx_
+If you wish to download Parallax Continued, you can find it on my Patreon [[HERE]](https://www.patreon.com/linx_)
 
 This guide will walk you through how to compile and assemble the mod from the source.
 
