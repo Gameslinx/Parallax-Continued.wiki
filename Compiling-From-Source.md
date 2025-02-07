@@ -5,6 +5,16 @@ This guide will walk you through how to compile and assemble the mod from the so
 
 ## Prerequisites
 
+### Environment
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+**Make sure you clone the Stable_Release2 branch. DO NOT CLONE THE MASTER BRANCH, as it is often contains work-in-progress data not yet configured for the game**
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 ### Software
 
 1. Unity version 2019.4.18f1 - You **must** use precisely this version
