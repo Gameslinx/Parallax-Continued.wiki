@@ -10,7 +10,9 @@ This guide will walk you through how to compile and assemble the mod from the so
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-**Make sure you clone the Stable_Release2 branch. DO NOT CLONE THE MASTER BRANCH, as it is often contains work-in-progress data not yet configured for the game**
+~~**Make sure you clone the Stable_Release3 branch. DO NOT CLONE THE MASTER BRANCH, as it often contains work-in-progress data not yet configured for the game**~~
+
+For now, clone the Master branch
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -46,6 +48,10 @@ In Unity, browse to Assets/Shaders/Terrain. Select DiscardAll, Parallax and Wire
 ### Scatter shaders
 
 Now browse to Assets/Shaders/Scatters/InstancingShaders. Select Barebones, Bubble, InstancedBiplanar and InstancedSolid. Build these as ParallaxScatters in GameData/Parallax/Shaders
+
+### Scaled Shaders
+
+Now browse to Assets/Shaders/Scaled. Select the 'Raymarched Shadows' folder and the shaders 'ParallaxScaled' and 'ParallaxScaledBaked'. Build these as ParallaxScaled in GameData/Parallax/Shaders
 
 ### Compute Shaders
 
