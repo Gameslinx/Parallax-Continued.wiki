@@ -36,7 +36,7 @@ First open the Parallax.csproj file located in the Mod Source/Parallax folder. F
 
 Now open the Parallax.sln file in the Mod Source folder. If all references are correctly set, you should have no errors. Otherwise, the errors will tell you to add an assembly reference - these are either located in GameData as part of Kopernicus or KSPBurst, or refer to the KSP_x64_Data/Managed folder in your Kerbal Space Program folder.
 
-Now build the solution. Usually this is Ctrl+B or F6, or via the Build tab at the top. If the GameData path is correctly set, this will output the built Parallax.dll and Parallax.bdb to GameData/ParallaxContinued/Plugins.
+Now build the solution. Usually this is Ctrl+B or F6, or via the Build tab at the top. If the GameData path is correctly set, this will output the built Parallax.dll and Parallax.pdb to GameData/ParallaxContinued/Plugins.
 
 ![image](https://github.com/user-attachments/assets/6fc9e536-7e7e-4848-9e03-8a10bf6f56f6)
 
