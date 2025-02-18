@@ -1,0 +1,97 @@
+![image](https://github.com/user-attachments/assets/893190ee-77b0-44c3-b633-94bac776f529)
+
+# Parallax Scaled Configs
+
+## Prerequisites
+
+Before creating a parallax scaled config you must replace the planet mesh with Parallax's cache file:
+```
+@Kopernicus:FOR[zYourModName] // The z is important for patch ordering. You could also use :AFTER, the ordering is up to you
+{
+    @Body[Moho]
+    {
+        %Debug
+        {
+            %exportMesh = True
+            %update = True
+        }
+        %cacheFile = ParallaxContinued/Models/ScaledMesh.bin
+    }
+}
+```
+
+**If your planet has an atmosphere and will use Scatterer, you might want to replace the %cacheFile line with**
+```
+%cacheFile:NEEDS[!Scatterer] = ParallaxContinued/Models/ScaledMesh.bin
+```
+> Note that when using this you MUST add 'usingStockMesh = True` to your scaled config, see below
+
+## Parallax Scaled Config
+
+The scaled component of Parallax is pretty simple to set up. The stock Parallax configs provide these in a separate folder named 'Parallax_StockPlanetTextures' but this isn't necessary for planet modders.
+
+The default node setup is as follows:
+```
+ParallaxTerrain
+{
+    Body
+    {
+        name = ...
+        emissive = True/False
+
+        // This is your terrain node
+        ShaderProperties
+        {
+
+        }
+
+        // This is your scaled node
+        ParallaxScaledProperties
+        {
+
+        }
+    }
+}
+```
+
+For this wiki page we'll only be focusing on the `ParallaxScaledProperties` node.
+
+## Example Node
+
+This is a basic scaled properties node which adds textures to the scaled planet.
+This example uses the "FromTerrain" mode which will be the most commonly used
+
+```
+ParallaxScaledProperties
+{
+    // Possible modes:
+    // FromTerrain
+    // Baked
+    
+    // Altitude in meters - Get these from the GUI readout after exporting a planet
+    minTerrainAltitude = -1393
+    maxTerrainAltitude = 6768
+    
+    // Shader modes
+    mode = FromTerrain
+    Material
+    {
+        _ColorMap = Parallax_StockPlanetTextures/Kerbin/PluginData/Kerbin_Color.dds
+        _BumpMap = Parallax_StockPlanetTextures/Kerbin/PluginData/Kerbin_Normal.dds
+        _HeightMap = Parallax_StockPlanetTextures/Kerbin/PluginData/Kerbin_Height.dds
+        _PlanetBumpScale = 1
+        Keywords
+        {
+            // None defined
+        }
+    }
+
+    // By default, Parallax Scaled reads a lot of material properties from the terrain material defined in the ShaderProperties node
+    // The TerrainMaterialOverride node allows you to adjust these
+    TerrainMaterialOverride
+    {
+        _Tiling = 0.0009
+    }
+}
+```
+
