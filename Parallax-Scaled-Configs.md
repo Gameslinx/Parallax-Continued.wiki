@@ -4,6 +4,7 @@
 
 ## Prerequisites
 
+### Cache File
 Before creating a parallax scaled config you must replace the planet mesh with Parallax's cache file:
 ```
 @Kopernicus:FOR[zYourModName] // The z is important for patch ordering. You could also use :AFTER, the ordering is up to you
@@ -25,6 +26,12 @@ Before creating a parallax scaled config you must replace the planet mesh with P
 %cacheFile:NEEDS[!Scatterer] = ParallaxContinued/Models/ScaledMesh.bin
 ```
 > Note that when using this you MUST add 'usingStockMesh = True` to your scaled config, see below
+
+### Maps Export
+Before you get started on your scaled config, you should use the included texture exporter (Ctrl + P) or the standalone texture exporter (linked in announcements in the Kopernicus discord) to export your planet maps.
+> You should make a note of the minimum and maximum altitudes reported by the exporter after exporting, you'll need these!
+
+You should use this exporter because it exports the accurate normals for your planet's terrain which is crucial you use for the scaled planet. The exporter also produces a normalised (0 to 1) heightmap where 0 corresponds to the minimum terrain altitude and 1 corresponds to the maximum terrain altitude.
 
 ## Parallax Scaled Config
 
@@ -68,10 +75,13 @@ ParallaxScaledProperties
     // FromTerrain
     // Baked
     
-    // Altitude in meters - Get these from the GUI readout after exporting a planet
+    // Altitude in meters - Get these from the GUI readout after exporting a planet's textures
+    // These are the min and max altitudes of your PQS terrain
     minTerrainAltitude = -1393
     maxTerrainAltitude = 6768
     
+    // If your planet has scatterer applied to it, add usingStockMesh:NEEDS[Scatterer] = True here
+
     // Shader modes
     mode = FromTerrain
     Material
@@ -109,3 +119,9 @@ Here are the possible keywords you can use on a scaled material:
 ## "Baked" mode
 
 If you choose to use the "Baked" mode instead of "FromTerrain", all you need to do is remove the TerrainMaterialOverride node if you have one. The Baked mode implies your planet has detail baked into its maps and can forego the parallax terrain textures. Specular is stored in the alpha channel of the _ColorMap. For simple planets like asteroids or water worlds, use this, as it skips needing to load or shade the terrain and can improve performance.
+
+## Extra Tips
+
+1. For atmospheric planets with oceans or smooth terrain, you might not want to see skybox reflections. To fix this, in the TerrainMaterialOverride node you can use `_EnvironmentMapFactor = 0` to disable the skybox reflections on planets you don't want them to appear on
+
+2. _PlanetBumpScale should be kept at 1.0 if you want truly accurate normals that conform to the real terrain geometry
