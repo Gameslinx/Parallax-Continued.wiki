@@ -87,7 +87,7 @@ ParallaxScaledProperties
     }
 
     // By default, Parallax Scaled reads a lot of material properties from the terrain material defined in the ShaderProperties node
-    // The TerrainMaterialOverride node allows you to adjust these
+    // The TerrainMaterialOverride node allows you to adjust these. In this example, the _Tiling value on the scaled material does not inherit from the terrain material, and is instead set to 0.0009
     TerrainMaterialOverride
     {
         _Tiling = 0.0009
@@ -105,3 +105,7 @@ Here are the possible keywords you can use on a scaled material:
 |OCEAN_FROM_COLORMAP|_OceanSpecularPower, _OceanSpecularIntensity, _OceanAltitude|The same as OCEAN, but takes the ocean colour from the planet's _ColorMap|Nothing|
 |ATMOSPHERE|_AtmosphereRimMap|Enables a simple atmosphere gradient on your planet. You should use `name:NEEDS[!Scatterer] = ATMOSPHERE` to apply the keyword to make sure it's replaced by Scatterer if it's installed|Nothing|
 |SCALED_EMISSIVE_MAP|_EmissiveMap, _EmissiveIntensity|An additional colour map for emission, commonly used for molten worlds. Use _EmissiveIntensity to control how bright the emission is, and use colour in your _EmissiveMap.|Nothing|
+
+## "Baked" mode
+
+If you choose to use the "Baked" mode instead of "FromTerrain", all you need to do is remove the TerrainMaterialOverride node if you have one. The Baked mode implies your planet has detail baked into its maps and can forego the parallax terrain textures. Specular is stored in the alpha channel of the _ColorMap. For simple planets like asteroids or water worlds, use this, as it skips needing to load or shade the terrain and can improve performance.
