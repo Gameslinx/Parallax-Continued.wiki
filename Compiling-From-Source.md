@@ -32,7 +32,7 @@ This guide will walk you through how to compile and assemble the mod from the so
 
 ## Compilation - Code
 
-First open the Parallax.csproj file located in the Mod Source/Parallax folder. Find the '<GameDataPath>' entry and if applicable, change the file path to point to your KSP's GameData path. This should mean that all references and output paths are set and correctly located.
+First open the Parallax.csproj file located in the Mod Source/Parallax folder. Find the 'GameDataPath' entry and if applicable, change the file path to point to your KSP's GameData path. This should mean that all references and output paths are set and correctly located.
 
 Now open the Parallax.sln file in the Mod Source folder. If all references are correctly set, you should have no errors. Otherwise, the errors will tell you to add an assembly reference - these are either located in GameData as part of Kopernicus or KSPBurst, or refer to the KSP_x64_Data/Managed folder in your Kerbal Space Program folder.
 
