@@ -95,3 +95,13 @@ ParallaxScaledProperties
 }
 ```
 
+## List of Keywords
+
+Here are the possible keywords you can use on a scaled material:
+|Name|Exposed Parameters|Function|Superseded By|
+|--|--|--|--|
+|EMISSION|_EmissionColor|Sets up your scaled terrain textures to use emission. This is set automatically if your ParallaxTerrain body has 'emissive = True'. You will likely not need to set this unless you ONLY want emissive terrain from orbit.|Nothing|
+|OCEAN|_OceanSpecularPower, _OceanSpecularIntensity, _OceanAltitude|Enables the ocean from orbit and exposes specular params. By default this takes the ocean colour from your planet's actual ocean. Ocean altitude defaults to 0 (sea level)|OCEAN_FROM_COLORMAP|
+|OCEAN_FROM_COLORMAP|_OceanSpecularPower, _OceanSpecularIntensity, _OceanAltitude|The same as OCEAN, but takes the ocean colour from the planet's _ColorMap|Nothing|
+|ATMOSPHERE|_AtmosphereRimMap|Enables a simple atmosphere gradient on your planet. You should use `name:NEEDS[!Scatterer] = ATMOSPHERE` to apply the keyword to make sure it's replaced by Scatterer if it's installed|Nothing|
+|SCALED_EMISSIVE_MAP|_EmissiveMap, _EmissiveIntensity|An additional colour map for emission, commonly used for molten worlds. Use _EmissiveIntensity to control how bright the emission is, and use colour in your _EmissiveMap.|Nothing|
