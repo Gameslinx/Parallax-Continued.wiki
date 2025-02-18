@@ -10,9 +10,7 @@ This guide will walk you through how to compile and assemble the mod from the so
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-~~**Make sure you clone the Stable_Release3 branch. DO NOT CLONE THE MASTER BRANCH, as it often contains work-in-progress data not yet configured for the game**~~
-
-For now, clone the Master branch
+**Make sure you clone the Stable_Release3 branch. DO NOT CLONE THE MASTER BRANCH, as it often contains work-in-progress data not yet configured for the game**
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
