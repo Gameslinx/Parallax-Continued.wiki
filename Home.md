@@ -1,4 +1,4 @@
-![](https://i.imgur.com/vGCDn1g.png)
+![image](https://github.com/user-attachments/assets/255ce1e6-0414-4b9b-abbe-c566dde9c251)
 
 # Parallax Continued
 Parallax Continued is a rewrite of the original mod, Parallax, available here: https://github.com/Gameslinx/Tessellation
