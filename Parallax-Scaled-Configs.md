@@ -105,6 +105,33 @@ ParallaxScaledProperties
 }
 ```
 
+## Notable Adjustments
+
+### Kopernicus On-Demand and Scaled Textures
+If your planet's Kopernicus ScaledVersion textures use the OnDemand node as follows, you should read this section:
+```
+ScaledVersion
+{		
+    type = Atmospheric
+    fadeStart = 71500
+    fadeEnd = 143000
+    Material
+    {	
+        ...
+    }
+	OnDemand    // The relevant node
+	{
+		texture = OPM-Thatmo/Textures/PluginData/Thatmo_Color.png
+		normals = OPM-Thatmo/Textures/PluginData/Thatmo_Normal.png
+	}
+}
+```
+
+This works fine for Kopernicus On-Demand but when using Parallax Scaled, Kopernicus will try and unload the parallax textures and get it wrong! Parallax handles on-demand loading for scaled space itself so don't worry, you're not missing out on the advantages of on-demand loading!
+
+The fix is simple! You need to write a module manager patch that removes this OnDemand node and instead adds the `texture` and `normals` values to the ScaledVersion material node.
+> You should also make the `texture` and `normals` values point to some dummy very low resolution texture (like a 4x4 black square) because there's no point loading them when parallax is installed! Save some RAM and VRAM. Looking at you ballisticfox
+
 ## List of Keywords
 
 Here are the possible keywords you can use on a scaled material:
